@@ -1,0 +1,57 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+enum AnserOption {
+  a
+  b
+  c
+}
+
+model Respuestas {
+  id             Int         @id @default(autoincrement())
+  nombreCompleto String
+  nif            String      @unique
+  pregunta1      AnserOption
+  pregunta2      AnserOption
+  pregunta3      AnserOption
+  aprobado       Boolean     @default(false)
+  numeroSorteo   String?     @unique
+  createdAt      DateTime    @default(now())
+}
+
+model PersonasAutorizadas {
+  id    Int    @id @default(autoincrement())
+  nif   String
+  email String
+}
+
+model AdminCredential {
+  id           Int      @id @default(1)
+  passwordHash String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model ConsentimientoDatos {
+  id        String  @id @default(cuid())
+  nif       String
+  // documentVersion String
+  userAgent String?
+  ip        String?
+
+  createdAt DateTime @default(now())
+  // @@index([documentVersion])
+
+  @@index([nif])
+}

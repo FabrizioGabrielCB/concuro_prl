@@ -31,7 +31,7 @@ export default function RootLayout({
       className={`${workSans.variable} ${outfit.variable} h-full antialiased`}
     >
       <body>
-        <div className="size-full flex items-center justify-center bg-[var(--bg-main)] overflow-auto p-6">
+        <div className="size-full flex items-center justify-center bg-(--bg-main) overflow-auto p-6">
           <div className="w-full max-w-2xl">{children}</div>
         </div>
       </body>
